@@ -1,0 +1,7 @@
+#!/bin/bash
+# Wrapper criado via ArchOps para garantir estabilidade da IDE Antigravity
+# 1. Impede coredumps de devorar o disco
+ulimit -c 0
+
+# 2. Executa em um escopo efêmero do Systemd para aniquilação total de processos zumbis
+exec systemd-run --user --scope --property="KillMode=control-group" /usr/bin/antigravity "$@"

@@ -1,0 +1,30 @@
+- name: Setup Google Antigravity Workstation
+  hosts: localhost
+  tasks:
+    - name: Install Antigravity via AUR
+      kewlfft.aur.aur:
+        name: antigravity
+        state: present
+
+    - name: Ensure target directories exist
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        mode: '0755'
+      loop:
+        - "{{ ansible_env.HOME }}/.config"
+        - "{{ ansible_env.HOME }}/.local/bin"
+
+    - name: Symlink Wayland config
+      ansible.builtin.file:
+        src: "{{ playbook_dir }}/../config/antigravity-flags.conf"
+        dest: "{{ ansible_env.HOME }}/.config/antigravity-flags.conf"
+        state: link
+        force: yes
+
+    - name: Symlink safe execution wrapper
+      ansible.builtin.file:
+        src: "{{ playbook_dir }}/../bin/antigravity-safe"
+        dest: "{{ ansible_env.HOME }}/.local/bin/antigravity-safe"
+        state: link
+        force: yes
